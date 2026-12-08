@@ -1,10 +1,24 @@
-# Ma To-Do List — v6.6.1
+# Ma To-Do List — v6.7.0
 
 Le mode clair ou sombre se choisit dans Paramètres → Affichage. La préférence est enregistrée dans Firebase avec le compte, puis récupérée à la connexion et à l’ouverture des pages connectées. Le mode sombre conserve les couleurs précédentes.
 
-Gérez vos tâches depuis un navigateur, sur téléphone ou ordinateur.
+Gérez vos tâches depuis un navigateur, sur téléphone ou ordinateur. Une application Windows basée sur Tauri et Rust utilise la même interface et les mêmes comptes.
 
 [Ouvrir le site](https://sacez53.github.io/To-Do-List/) · [Se connecter ou créer un compte](https://sacez53.github.io/To-Do-List/pages/login.html)
+
+## Application Windows
+
+La version Windows est une application supplémentaire. Le site continue de fonctionner indépendamment. Les pages sont intégrées à l’exécutable ; elles ne sont pas chargées depuis GitHub Pages au démarrage. Une connexion Internet reste nécessaire pour se connecter et synchroniser les tâches avec Firebase.
+
+Installez l’application avec le fichier `Ma To-Do List_6.7.0_x64-setup.exe`, puis ouvrez **Ma To-Do List** depuis le menu Démarrer. Connectez-vous avec le même identifiant et le même mot de passe que sur le site. Attendez la fin de la synchronisation avant de passer d’un appareil à l’autre.
+
+Les sessions et les copies locales sont distinctes entre le navigateur et Windows. Le format des tâches et le chiffrement sont communs. Pendant une session ouverte, les modifications hors ligne sont conservées sur l’appareil, puis synchronisées au retour du réseau. Fermer l’application demande confirmation si des changements ou un export sont encore en cours.
+
+Les exports JSON, CSV et les fichiers de calendrier ouvrent la boîte Windows **Enregistrer sous**. Les liens Google Agenda, Outlook et les autres liens HTTPS externes s’ouvrent dans le navigateur par défaut.
+
+L’application utilise Microsoft Edge WebView2. L’installateur propose son installation si le composant manque. Le paquet créé localement n’a pas de signature de publication Windows. Les mises à jour se font en installant une nouvelle version ; aucune mise à jour automatique n’est configurée.
+
+Pour compiler ou modifier l’application Windows, voir [les instructions Tauri](desktop/README.md).
 
 ## Premiers pas
 

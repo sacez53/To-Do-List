@@ -2,9 +2,9 @@
 
 ## 1. Périmètre
 
-Le projet est une application web uniquement. Les changements concernent les fichiers à la racine, `pages/` et `assets/`, ainsi que les tests et la documentation associés.
+Le projet contient une application web et une application Windows supplémentaire basée sur Tauri et Rust. L’interface commune reste à la racine, dans `pages/` et `assets/`. Le code natif est dans `src-tauri/` et l’adaptation Windows dans `desktop/`.
 
-L'application Windows est abandonnée. Ne pas recréer `win_app`, de paquet Electron, de lanceur ou d'installeur Windows. Les anciennes obligations de synchronisation et d'archivage Windows sont supprimées.
+Ne pas recréer l’ancien paquet Electron ni `win_app`. Les anciennes obligations d’archivage Windows restent supprimées. Préparer les fichiers Windows avec `npm run desktop:prepare` ; ne pas modifier `desktop/dist/`, qui est généré depuis le site.
 
 ## 2. Numéro de version et cache
 
@@ -18,7 +18,7 @@ Incrémenter aussi `CACHE_NAME = 'todo-list-cache-v...'` dans `sw.js`. Aligner l
 
 Exécuter `npm test` pour les tests de logique. Après une modification d'un parcours ou d'une page, exécuter aussi `npm run test:ui`. Cette recette utilise un navigateur isolé et un serveur Firebase fictif.
 
-Le site est statique : aucun paquet d'application de bureau n'est nécessaire pour le lancer ou le publier.
+Le site est statique et sa publication reste indépendante de l’application Windows. Pour les changements Tauri, exécuter aussi `npm run test:desktop`, `cargo test --manifest-path src-tauri/Cargo.toml` et, lorsque les outils sont disponibles, `npm run desktop:build`. Aligner la version Windows dans `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json`.
 
 ## 4. Comportement des tâches et modales
 
